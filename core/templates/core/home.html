@@ -1,5 +1,158 @@
 {% extends "core/base.html" %}
 
+{% block title %}Home | Khana Khazana{% endblock title %}
+
+{% block hero %}
+<section class="border-b border-cream-border/80 bg-gradient-to-b from-cream/85 via-cream/40 to-cream-page">
+    <div class="mx-auto grid max-w-6xl items-center gap-10 px-4 py-14 sm:px-6 sm:py-20 lg:grid-cols-[1.25fr_0.75fr]">
+        <div>
+            <p class="text-xs font-semibold uppercase tracking-widest text-saffron">
+                North &amp; South Indian Kitchen
+            </p>
+            <h1 class="mt-3 text-3xl font-bold tracking-tight text-stone-900 sm:text-5xl">
+                Warm spices, slow-cooked curries, served fresh.
+            </h1>
+            <p class="mt-4 max-w-xl text-base leading-relaxed text-stone-700 sm:text-lg">
+                From smoky Paneer Tikka and creamy Butter Chicken to crisp Mysore Masala Dosa — order straight to your door or reserve a table in minutes.
+            </p>
+
+            <div class="mt-8 flex flex-wrap items-center gap-3">
+                <a
+                    href="{% url 'menu' %}"
+                    class="inline-flex cursor-pointer items-center justify-center rounded-md bg-saffron px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-saffron-hover focus:outline-none focus-visible:ring-2 focus-visible:ring-saffron focus-visible:ring-offset-2 focus-visible:ring-offset-cream-page"
+                >
+                    Browse Full Menu
+                </a>
+                <a
+                    href="{% url 'reservation' %}"
+                    class="inline-flex cursor-pointer items-center justify-center rounded-md border border-cream-border bg-cream-soft px-5 py-2.5 text-sm font-semibold text-stone-900 transition-colors hover:bg-cream focus:outline-none focus-visible:ring-2 focus-visible:ring-saffron focus-visible:ring-offset-2 focus-visible:ring-offset-cream-page"
+                >
+                    Book a Table
+                </a>
+            </div>
+        </div>
+
+        <!-- Simple decorative summary card -->
+        <aside class="rounded-xl border border-cream-border bg-cream-soft p-6 shadow-xs">
+            <h2 class="text-sm font-semibold uppercase tracking-wider text-saffron">Today's Highlights</h2>
+            <ul class="mt-4 space-y-3 text-sm text-stone-800">
+                <li class="flex items-start gap-3">
+                    <span class="mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-cream text-saffron" aria-hidden="true">
+                        <svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="m4.5 12.75 6 6 9-13.5" />
+                        </svg>
+                    </span>
+                    <span><strong>14 classic dishes</strong> across starters, curries, dosas, breads, and sweets.</span>
+                </li>
+                <li class="flex items-start gap-3">
+                    <span class="mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-cream text-saffron" aria-hidden="true">
+                        <svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="m4.5 12.75 6 6 9-13.5" />
+                        </svg>
+                    </span>
+                    <span><strong>Free delivery</strong> on all orders above &#8377;500.</span>
+                </li>
+                <li class="flex items-start gap-3">
+                    <span class="mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-cream text-saffron" aria-hidden="true">
+                        <svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="m4.5 12.75 6 6 9-13.5" />
+                        </svg>
+                    </span>
+                    <span><strong>Instant demo tracking</strong> — try Order ID <a href="{% url 'tracking' %}?order=KK-1001" class="font-semibold text-saffron underline underline-offset-2">KK-1001</a>.</span>
+                </li>
+            </ul>
+        </aside>
+    </div>
+</section>
+{% endblock hero %}
+
 {% block maincontent %}
-<h1>HOME PAGE</h1>
+<!-- Category Shortcuts -->
+<section class="mx-auto max-w-6xl px-4 pt-12 sm:px-6 sm:pt-14">
+    <h2 class="text-lg font-bold text-stone-900">Browse by Category</h2>
+    <div class="mt-4 flex flex-wrap gap-2.5">
+        {% for cat in categories %}
+            <a
+                href="{% url 'menu' %}?category={{ cat.slug }}"
+                class="rounded-full border border-cream-border bg-cream-soft px-4 py-1.5 text-sm font-semibold text-stone-800 transition-colors hover:border-saffron hover:bg-cream hover:text-saffron focus:outline-none focus-visible:ring-2 focus-visible:ring-saffron"
+            >
+                {{ cat.label }}
+            </a>
+        {% endfor %}
+        <a
+            href="{% url 'menu' %}?veg=1"
+            class="rounded-full border border-emerald-300 bg-emerald-50 px-4 py-1.5 text-sm font-semibold text-emerald-800 transition-colors hover:bg-emerald-100 focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-600"
+        >
+            Veg Only
+        </a>
+    </div>
+</section>
+
+<!-- Signature Dishes -->
+<section class="mx-auto max-w-6xl px-4 py-12 sm:px-6 sm:py-16">
+    <div class="flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between">
+        <div>
+            <h2 class="text-2xl font-bold tracking-tight text-stone-900">Signature Dishes</h2>
+            <p class="mt-1 text-sm text-stone-700">Customer favorites ready to add to your cart.</p>
+        </div>
+        <a href="{% url 'menu' %}" class="text-sm font-semibold text-saffron hover:text-saffron-hover hover:underline">
+            View all 14 dishes &rarr;
+        </a>
+    </div>
+
+    <div class="mt-7 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+        {% for dish in featured_dishes %}
+            {% include "core/components/dish_card.html" with dish=dish %}
+        {% endfor %}
+    </div>
+</section>
+
+<!-- Quick Action Cards -->
+<section class="border-t border-cream-border/80 bg-cream/40">
+    <div class="mx-auto grid max-w-6xl gap-6 px-4 py-12 sm:grid-cols-2 sm:px-6 sm:py-14">
+        <div class="rounded-lg border border-cream-border bg-cream-soft p-6">
+            <h2 class="text-xl font-bold text-stone-900">Track Your Order</h2>
+            <p class="mt-2 text-sm leading-relaxed text-stone-700">
+                Enter your Order ID (for example <code class="rounded bg-cream px-1.5 py-0.5 text-xs font-semibold text-saffron">KK-1001</code>) to see live preparation progress.
+            </p>
+            <form action="{% url 'tracking' %}" method="get" class="mt-4 flex flex-wrap gap-2">
+                <label for="home-order-input" class="sr-only">Order ID</label>
+                <input
+                    id="home-order-input"
+                    name="order"
+                    type="text"
+                    placeholder="e.g. KK-1001"
+                    class="flex-1 rounded-md border border-stone-300 bg-white px-3 py-2 text-sm text-stone-900 placeholder:text-stone-600 focus:border-saffron focus:outline-none focus:ring-2 focus:ring-saffron/30"
+                />
+                <button
+                    type="submit"
+                    class="cursor-pointer rounded-md bg-saffron px-4 py-2 text-sm font-semibold text-white transition-colors hover:bg-saffron-hover focus:outline-none focus-visible:ring-2 focus-visible:ring-saffron"
+                >
+                    Track
+                </button>
+            </form>
+        </div>
+
+        <div class="rounded-lg border border-cream-border bg-cream-soft p-6">
+            <h2 class="text-xl font-bold text-stone-900">Reserve a Table</h2>
+            <p class="mt-2 text-sm leading-relaxed text-stone-700">
+                Planning a family dinner or weekend celebration? Save your spot in under a minute with instant confirmation.
+            </p>
+            <div class="mt-5 flex flex-wrap gap-3">
+                <a
+                    href="{% url 'reservation' %}"
+                    class="inline-flex cursor-pointer items-center justify-center rounded-md bg-saffron px-4 py-2 text-sm font-semibold text-white transition-colors hover:bg-saffron-hover focus:outline-none focus-visible:ring-2 focus-visible:ring-saffron"
+                >
+                    Book Now
+                </a>
+                <a
+                    href="{% url 'contact' %}"
+                    class="inline-flex cursor-pointer items-center justify-center rounded-md border border-cream-border bg-cream px-4 py-2 text-sm font-semibold text-stone-900 transition-colors hover:bg-amber-200/60 focus:outline-none focus-visible:ring-2 focus-visible:ring-saffron"
+                >
+                    Contact Us
+                </a>
+            </div>
+        </div>
+    </div>
+</section>
 {% endblock maincontent %}

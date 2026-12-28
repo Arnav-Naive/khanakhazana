@@ -1,0 +1,251 @@
+<header class="sticky top-0 z-40 w-full border-b border-cream-border bg-cream">
+    <div class="mx-auto flex h-16 max-w-6xl items-center justify-between gap-3 px-4 sm:gap-4 sm:px-6">
+        <!-- Brand Logo -->
+        <a
+            href="{% url 'home' %}"
+            class="shrink-0 rounded-md font-brand text-2xl leading-none tracking-wide text-saffron transition-colors hover:text-saffron-hover focus:outline-none focus-visible:ring-2 focus-visible:ring-saffron focus-visible:ring-offset-2 focus-visible:ring-offset-cream sm:text-[1.75rem]"
+        >
+            Khana Khazana
+        </a>
+
+        <!-- Centered Primary Navigation (Desktop) -->
+        <nav class="hidden lg:flex lg:items-center lg:gap-5" aria-label="Primary">
+            {% with current=request.resolver_match.url_name %}
+                <a
+                    href="{% url 'home' %}"
+                    {% if current == 'home' %}aria-current="page"{% endif %}
+                    class="rounded-md px-1.5 py-1 text-sm font-semibold transition-colors hover:text-saffron focus:outline-none focus-visible:ring-2 focus-visible:ring-saffron focus-visible:ring-offset-2 focus-visible:ring-offset-cream {% if current == 'home' %}text-saffron underline decoration-saffron decoration-2 underline-offset-8{% else %}text-stone-900{% endif %}"
+                >
+                    Home
+                </a>
+                <a
+                    href="{% url 'menu' %}"
+                    {% if current == 'menu' %}aria-current="page"{% endif %}
+                    class="rounded-md px-1.5 py-1 text-sm font-semibold transition-colors hover:text-saffron focus:outline-none focus-visible:ring-2 focus-visible:ring-saffron focus-visible:ring-offset-2 focus-visible:ring-offset-cream {% if current == 'menu' %}text-saffron underline decoration-saffron decoration-2 underline-offset-8{% else %}text-stone-900{% endif %}"
+                >
+                    Menu
+                </a>
+                <a
+                    href="{% url 'tracking' %}"
+                    {% if current == 'tracking' %}aria-current="page"{% endif %}
+                    class="rounded-md px-1.5 py-1 text-sm font-semibold transition-colors hover:text-saffron focus:outline-none focus-visible:ring-2 focus-visible:ring-saffron focus-visible:ring-offset-2 focus-visible:ring-offset-cream {% if current == 'tracking' %}text-saffron underline decoration-saffron decoration-2 underline-offset-8{% else %}text-stone-900{% endif %}"
+                >
+                    Track Order
+                </a>
+                <a
+                    href="{% url 'reservation' %}"
+                    {% if current == 'reservation' %}aria-current="page"{% endif %}
+                    class="rounded-md px-1.5 py-1 text-sm font-semibold transition-colors hover:text-saffron focus:outline-none focus-visible:ring-2 focus-visible:ring-saffron focus-visible:ring-offset-2 focus-visible:ring-offset-cream {% if current == 'reservation' %}text-saffron underline decoration-saffron decoration-2 underline-offset-8{% else %}text-stone-900{% endif %}"
+                >
+                    Reserve
+                </a>
+                <a
+                    href="{% url 'contact' %}"
+                    {% if current == 'contact' %}aria-current="page"{% endif %}
+                    class="rounded-md px-1.5 py-1 text-sm font-semibold transition-colors hover:text-saffron focus:outline-none focus-visible:ring-2 focus-visible:ring-saffron focus-visible:ring-offset-2 focus-visible:ring-offset-cream {% if current == 'contact' %}text-saffron underline decoration-saffron decoration-2 underline-offset-8{% else %}text-stone-900{% endif %}"
+                >
+                    Contact
+                </a>
+            {% endwith %}
+        </nav>
+
+        <!-- Search, Cart, and Mobile Toggle -->
+        <div class="flex items-center gap-2 sm:gap-3">
+            <form action="{% url 'menu' %}" method="get" role="search" class="relative hidden sm:block">
+                <label for="nav-search" class="sr-only">Search dishes</label>
+                <svg
+                    class="pointer-events-none absolute left-2.5 top-1/2 h-4 w-4 -translate-y-1/2 text-stone-600"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    aria-hidden="true"
+                >
+                    <path stroke-linecap="round" stroke-linejoin="round" d="m21 21-4.35-4.35M17 11a6 6 0 1 1-12 0 6 6 0 0 1 12 0Z" />
+                </svg>
+                <input
+                    id="nav-search"
+                    name="q"
+                    type="search"
+                    value="{{ request.GET.q|default:'' }}"
+                    placeholder="Search dishes..."
+                    class="w-40 rounded-md border border-stone-300 bg-cream-soft py-1.5 pl-8 pr-3 text-sm text-stone-900 placeholder:text-stone-600 transition-colors focus:border-saffron focus:outline-none focus:ring-2 focus:ring-saffron/30 md:w-48"
+                />
+            </form>
+
+            <!-- Cart Link -->
+            <a
+                href="{% url 'cart' %}"
+                class="relative inline-flex h-10 w-10 cursor-pointer items-center justify-center rounded-md text-stone-900 transition-colors hover:bg-amber-200/60 focus:outline-none focus-visible:ring-2 focus-visible:ring-saffron focus-visible:ring-offset-2 focus-visible:ring-offset-cream"
+            >
+                <span class="sr-only" data-cart-status role="status" aria-atomic="true">
+                    Cart, 0 items
+                </span>
+                <svg
+                    class="h-6 w-6"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.9"
+                    aria-hidden="true"
+                >
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M2.25 3h1.386c.51 0 .955.343 1.087.835l.383 1.437M7.5 14.25a3 3 0 0 0-3 3h15.75m-12.75-3h11.218c1.121-2.3 2.1-4.684 2.924-7.138a60.114 60.114 0 0 0-16.536-1.84M7.5 14.25 5.106 5.272M6 20.25a.75.75 0 1 1-1.5 0 .75.75 0 0 1 1.5 0Zm12.75 0a.75.75 0 1 1-1.5 0 .75.75 0 0 1 1.5 0Z" />
+                </svg>
+                <span
+                    data-cart-count
+                    aria-hidden="true"
+                    class="absolute right-0.5 top-0.5 flex h-[1.125rem] min-w-[1.125rem] items-center justify-center rounded-full bg-saffron-badge px-1 text-[10px] font-bold leading-none text-white"
+                >
+                    0
+                </span>
+            </a>
+
+            <!-- Mobile / Tablet Navigation Toggle -->
+            <button
+                type="button"
+                data-nav-toggle
+                aria-expanded="false"
+                aria-controls="mobile-nav"
+                aria-label="Toggle navigation menu"
+                class="inline-flex h-10 w-10 cursor-pointer items-center justify-center rounded-md border border-cream-border text-stone-900 transition-colors hover:bg-amber-200/60 focus:outline-none focus-visible:ring-2 focus-visible:ring-saffron focus-visible:ring-offset-2 focus-visible:ring-offset-cream lg:hidden"
+            >
+                <svg
+                    data-icon-open
+                    class="h-5 w-5"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    aria-hidden="true"
+                >
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+                </svg>
+                <svg
+                    data-icon-close
+                    class="hidden h-5 w-5"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    aria-hidden="true"
+                >
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M6 18 18 6M6 6l12 12" />
+                </svg>
+            </button>
+        </div>
+    </div>
+
+    <!-- Mobile Navigation Panel -->
+    <div
+        id="mobile-nav"
+        data-nav-menu
+        hidden
+        class="border-t border-cream-border bg-cream px-4 py-3 lg:hidden"
+    >
+        <nav class="flex flex-col gap-1" aria-label="Mobile primary">
+            {% with current=request.resolver_match.url_name %}
+                <a
+                    href="{% url 'home' %}"
+                    {% if current == 'home' %}aria-current="page"{% endif %}
+                    class="rounded-md px-3 py-2 text-sm font-semibold transition-colors hover:bg-amber-200/60 focus:outline-none focus-visible:ring-2 focus-visible:ring-saffron {% if current == 'home' %}bg-amber-200/50 text-saffron{% else %}text-stone-900{% endif %}"
+                >
+                    Home
+                </a>
+                <a
+                    href="{% url 'menu' %}"
+                    {% if current == 'menu' %}aria-current="page"{% endif %}
+                    class="rounded-md px-3 py-2 text-sm font-semibold transition-colors hover:bg-amber-200/60 focus:outline-none focus-visible:ring-2 focus-visible:ring-saffron {% if current == 'menu' %}bg-amber-200/50 text-saffron{% else %}text-stone-900{% endif %}"
+                >
+                    Menu
+                </a>
+                <a
+                    href="{% url 'tracking' %}"
+                    {% if current == 'tracking' %}aria-current="page"{% endif %}
+                    class="rounded-md px-3 py-2 text-sm font-semibold transition-colors hover:bg-amber-200/60 focus:outline-none focus-visible:ring-2 focus-visible:ring-saffron {% if current == 'tracking' %}bg-amber-200/50 text-saffron{% else %}text-stone-900{% endif %}"
+                >
+                    Track Order
+                </a>
+                <a
+                    href="{% url 'reservation' %}"
+                    {% if current == 'reservation' %}aria-current="page"{% endif %}
+                    class="rounded-md px-3 py-2 text-sm font-semibold transition-colors hover:bg-amber-200/60 focus:outline-none focus-visible:ring-2 focus-visible:ring-saffron {% if current == 'reservation' %}bg-amber-200/50 text-saffron{% else %}text-stone-900{% endif %}"
+                >
+                    Reserve
+                </a>
+                <a
+                    href="{% url 'contact' %}"
+                    {% if current == 'contact' %}aria-current="page"{% endif %}
+                    class="rounded-md px-3 py-2 text-sm font-semibold transition-colors hover:bg-amber-200/60 focus:outline-none focus-visible:ring-2 focus-visible:ring-saffron {% if current == 'contact' %}bg-amber-200/50 text-saffron{% else %}text-stone-900{% endif %}"
+                >
+                    Contact
+                </a>
+            {% endwith %}
+
+            <form action="{% url 'menu' %}" method="get" role="search" class="relative mt-2 sm:hidden">
+                <label for="mobile-nav-search" class="sr-only">Search dishes</label>
+                <svg
+                    class="pointer-events-none absolute left-2.5 top-1/2 h-4 w-4 -translate-y-1/2 text-stone-600"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    aria-hidden="true"
+                >
+                    <path stroke-linecap="round" stroke-linejoin="round" d="m21 21-4.35-4.35M17 11a6 6 0 1 1-12 0 6 6 0 0 1 12 0Z" />
+                </svg>
+                <input
+                    id="mobile-nav-search"
+                    name="q"
+                    type="search"
+                    value="{{ request.GET.q|default:'' }}"
+                    placeholder="Search dishes..."
+                    class="w-full rounded-md border border-stone-300 bg-cream-soft py-2 pl-8 pr-3 text-sm text-stone-900 placeholder:text-stone-600 transition-colors focus:border-saffron focus:outline-none focus:ring-2 focus:ring-saffron/30"
+                />
+            </form>
+        </nav>
+    </div>
+</header>
+
+<script>
+(() => {
+    const btn = document.querySelector("[data-nav-toggle]");
+    const menu = document.querySelector("[data-nav-menu]");
+    const openIcon = btn?.querySelector("[data-icon-open]");
+    const closeIcon = btn?.querySelector("[data-icon-close]");
+    if (!btn || !menu) return;
+
+    const setOpen = (isOpen) => {
+        btn.setAttribute("aria-expanded", String(isOpen));
+        menu.hidden = !isOpen;
+        openIcon?.classList.toggle("hidden", isOpen);
+        closeIcon?.classList.toggle("hidden", !isOpen);
+    };
+
+    btn.addEventListener("click", () => {
+        const isOpen = btn.getAttribute("aria-expanded") === "true";
+        setOpen(!isOpen);
+    });
+
+    document.addEventListener("keydown", (event) => {
+        if (event.key === "Escape" && btn.getAttribute("aria-expanded") === "true") {
+            setOpen(false);
+            btn.focus();
+        }
+    });
+
+    document.addEventListener("click", (event) => {
+        if (
+            btn.getAttribute("aria-expanded") === "true" &&
+            !menu.contains(event.target) &&
+            !btn.contains(event.target)
+        ) {
+            setOpen(false);
+        }
+    });
+
+    const mq = window.matchMedia("(min-width: 1024px)");
+    mq.addEventListener("change", (event) => {
+        if (event.matches) setOpen(false);
+    });
+})();
+</script>

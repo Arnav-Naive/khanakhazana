@@ -1,0 +1,134 @@
+{% extends "core/base.html" %}
+
+{% block title %}Reserve a Table | Khana Khazana{% endblock title %}
+
+{% block maincontent %}
+<section class="mx-auto max-w-4xl px-4 py-10 sm:px-6 sm:py-14">
+    <div class="border-b border-cream-border pb-6">
+        <p class="text-xs font-semibold uppercase tracking-widest text-saffron">Dine In</p>
+        <h1 class="mt-1 text-3xl font-bold tracking-tight text-stone-900">Reserve a Table</h1>
+        <p class="mt-1 text-sm text-stone-700">
+            Simple Django <code class="rounded bg-cream px-1.5 py-0.5 text-xs">POST</code> form demo with CSRF protection (no database save yet).
+        </p>
+    </div>
+
+    {% if confirmation %}
+        <div role="status" class="mt-6 rounded-lg border border-emerald-300 bg-emerald-50 p-6 text-emerald-900">
+            <h2 class="text-lg font-bold">Table request received!</h2>
+            <p class="mt-1 text-sm">
+                Thank you, <strong>{{ confirmation.name }}</strong>. Your demo reservation for
+                <strong>{{ confirmation.guests }} guest{{ confirmation.guests|pluralize }}</strong> on
+                <strong>{{ confirmation.date }}</strong> at <strong>{{ confirmation.time }}</strong> is confirmed on-screen.
+            </p>
+            {% if confirmation.notes %}
+                <p class="mt-2 text-xs text-emerald-800">Notes: {{ confirmation.notes }}</p>
+            {% endif %}
+            <a
+                href="{% url 'reservation' %}"
+                class="mt-4 inline-flex rounded-md border border-emerald-300 bg-white px-4 py-2 text-sm font-semibold text-emerald-900 transition-colors hover:bg-emerald-100"
+            >
+                Make another reservation
+            </a>
+        </div>
+    {% endif %}
+
+    <div class="mt-8 grid gap-8 lg:grid-cols-[1.4fr_0.8fr]">
+        <form action="{% url 'reservation' %}" method="post" class="space-y-4 rounded-lg border border-cream-border bg-cream-soft p-6">
+            {% csrf_token %}
+
+            <div class="grid gap-4 sm:grid-cols-2">
+                <div>
+                    <label for="res-name" class="block text-sm font-semibold text-stone-900">Full Name</label>
+                    <input
+                        id="res-name"
+                        name="name"
+                        type="text"
+                        required
+                        placeholder="e.g. Priya Kapoor"
+                        class="mt-1.5 w-full rounded-md border border-stone-300 bg-white px-3 py-2 text-sm text-stone-900 placeholder:text-stone-600 focus:border-saffron focus:outline-none focus:ring-2 focus:ring-saffron/30"
+                    />
+                </div>
+                <div>
+                    <label for="res-phone" class="block text-sm font-semibold text-stone-900">Phone Number</label>
+                    <input
+                        id="res-phone"
+                        name="phone"
+                        type="tel"
+                        required
+                        placeholder="+91 98765 43210"
+                        class="mt-1.5 w-full rounded-md border border-stone-300 bg-white px-3 py-2 text-sm text-stone-900 placeholder:text-stone-600 focus:border-saffron focus:outline-none focus:ring-2 focus:ring-saffron/30"
+                    />
+                </div>
+            </div>
+
+            <div class="grid gap-4 sm:grid-cols-3">
+                <div>
+                    <label for="res-date" class="block text-sm font-semibold text-stone-900">Date</label>
+                    <input
+                        id="res-date"
+                        name="date"
+                        type="date"
+                        required
+                        class="mt-1.5 w-full rounded-md border border-stone-300 bg-white px-3 py-2 text-sm text-stone-900 focus:border-saffron focus:outline-none focus:ring-2 focus:ring-saffron/30"
+                    />
+                </div>
+                <div>
+                    <label for="res-time" class="block text-sm font-semibold text-stone-900">Time</label>
+                    <input
+                        id="res-time"
+                        name="time"
+                        type="time"
+                        required
+                        value="19:30"
+                        class="mt-1.5 w-full rounded-md border border-stone-300 bg-white px-3 py-2 text-sm text-stone-900 focus:border-saffron focus:outline-none focus:ring-2 focus:ring-saffron/30"
+                    />
+                </div>
+                <div>
+                    <label for="res-guests" class="block text-sm font-semibold text-stone-900">Guests</label>
+                    <select
+                        id="res-guests"
+                        name="guests"
+                        class="mt-1.5 w-full rounded-md border border-stone-300 bg-white px-3 py-2 text-sm text-stone-900 focus:border-saffron focus:outline-none focus:ring-2 focus:ring-saffron/30"
+                    >
+                        {% for count in guest_options %}
+                            <option value="{{ count }}" {% if count == "2" %}selected{% endif %}>{{ count }}</option>
+                        {% endfor %}
+                    </select>
+                </div>
+            </div>
+
+            <div>
+                <label for="res-notes" class="block text-sm font-semibold text-stone-900">Special Requests (optional)</label>
+                <textarea
+                    id="res-notes"
+                    name="notes"
+                    rows="3"
+                    placeholder="Window seat, birthday note, spice preference..."
+                    class="mt-1.5 w-full rounded-md border border-stone-300 bg-white px-3 py-2 text-sm text-stone-900 placeholder:text-stone-600 focus:border-saffron focus:outline-none focus:ring-2 focus:ring-saffron/30"
+                ></textarea>
+            </div>
+
+            <button
+                type="submit"
+                class="w-full cursor-pointer rounded-md bg-saffron px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-saffron-hover focus:outline-none focus-visible:ring-2 focus-visible:ring-saffron sm:w-auto"
+            >
+                Confirm Reservation (Demo)
+            </button>
+        </form>
+
+        <aside class="h-fit space-y-4 rounded-lg border border-cream-border bg-cream/60 p-6 text-sm text-stone-700">
+            <h2 class="text-base font-bold text-stone-900">Dining Hours</h2>
+            <ul class="space-y-1.5">
+                <li><strong>Lunch:</strong> 11:30 AM – 3:30 PM</li>
+                <li><strong>Dinner:</strong> 6:30 PM – 11:00 PM</li>
+                <li><strong>Weekends:</strong> Open all day</li>
+            </ul>
+            <div class="border-t border-cream-border pt-4">
+                <h3 class="font-bold text-stone-900">Location</h3>
+                <p class="mt-1">24 Spice Market Lane, Indiranagar, Bengaluru</p>
+                <p class="mt-1">Parking available behind the courtyard.</p>
+            </div>
+        </aside>
+    </div>
+</section>
+{% endblock maincontent %}

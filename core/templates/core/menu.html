@@ -1,0 +1,91 @@
+{% extends "core/base.html" %}
+
+{% block title %}Menu | Khana Khazana{% endblock title %}
+
+{% block maincontent %}
+<section class="mx-auto max-w-6xl px-4 py-10 sm:px-6 sm:py-14">
+    <!-- Page Heading -->
+    <div class="flex flex-col gap-3 border-b border-cream-border pb-6 sm:flex-row sm:items-end sm:justify-between">
+        <div>
+            <p class="text-xs font-semibold uppercase tracking-widest text-saffron">Our Kitchen</p>
+            <h1 class="mt-1 text-3xl font-bold tracking-tight text-stone-900">Full Menu</h1>
+            <p class="mt-1 text-sm text-stone-700">
+                Showing <strong>{{ dishes|length }}</strong> of {{ total_dishes }} dishes
+                {% if query %}matching &ldquo;{{ query }}&rdquo;{% endif %}
+                {% if veg_only %}&middot; Veg only{% endif %}.
+            </p>
+        </div>
+
+        {% if query or active_category or veg_only %}
+            <a
+                href="{% url 'menu' %}"
+                class="inline-flex self-start rounded-md border border-cream-border bg-cream-soft px-3 py-1.5 text-sm font-semibold text-stone-800 transition-colors hover:bg-cream hover:text-saffron sm:self-auto"
+            >
+                Reset Filters
+            </a>
+        {% endif %}
+    </div>
+
+    <!-- Search & Filter Bar -->
+    <div class="mt-6 flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
+        <nav aria-label="Menu categories" class="flex flex-wrap gap-2">
+            <a
+                href="{% url 'menu' %}{% if veg_only %}?veg=1{% endif %}"
+                class="rounded-full border px-3.5 py-1.5 text-sm font-semibold transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-saffron {% if not active_category %}border-saffron bg-saffron text-white{% else %}border-cream-border bg-cream-soft text-stone-800 hover:bg-cream{% endif %}"
+            >
+                All
+            </a>
+            {% for cat in categories %}
+                <a
+                    href="{% url 'menu' %}?category={{ cat.slug }}{% if veg_only %}&veg=1{% endif %}{% if query %}&q={{ query|urlencode }}{% endif %}"
+                    class="rounded-full border px-3.5 py-1.5 text-sm font-semibold transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-saffron {% if active_category == cat.slug %}border-saffron bg-saffron text-white{% else %}border-cream-border bg-cream-soft text-stone-800 hover:bg-cream{% endif %}"
+                >
+                    {{ cat.label }}
+                </a>
+            {% endfor %}
+        </nav>
+
+        <div class="flex flex-wrap items-center gap-3">
+            {% if veg_only %}
+                <a
+                    href="{% url 'menu' %}{% if active_category %}?category={{ active_category }}{% endif %}{% if query %}{% if active_category %}&{% else %}?{% endif %}q={{ query|urlencode }}{% endif %}"
+                    class="inline-flex items-center gap-1.5 rounded-full border border-emerald-600 bg-emerald-700 px-3.5 py-1.5 text-sm font-semibold text-white transition-colors hover:bg-emerald-800"
+                >
+                    <span class="h-2 w-2 rounded-full bg-white" aria-hidden="true"></span>
+                    Veg Only (On)
+                </a>
+            {% else %}
+                <a
+                    href="{% url 'menu' %}?veg=1{% if active_category %}&category={{ active_category }}{% endif %}{% if query %}&q={{ query|urlencode }}{% endif %}"
+                    class="inline-flex items-center gap-1.5 rounded-full border border-emerald-300 bg-emerald-50 px-3.5 py-1.5 text-sm font-semibold text-emerald-800 transition-colors hover:bg-emerald-100"
+                >
+                    <span class="h-2 w-2 rounded-full bg-emerald-700" aria-hidden="true"></span>
+                    Veg Only
+                </a>
+            {% endif %}
+        </div>
+    </div>
+
+    <!-- Dish Grid -->
+    {% if dishes %}
+        <div class="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+            {% for dish in dishes %}
+                {% include "core/components/dish_card.html" with dish=dish %}
+            {% endfor %}
+        </div>
+    {% else %}
+        <div class="mt-10 rounded-lg border border-dashed border-cream-border bg-cream-soft px-6 py-12 text-center">
+            <h2 class="text-lg font-bold text-stone-900">No matching dishes found</h2>
+            <p class="mt-2 text-sm text-stone-700">
+                Try clearing your search term or switching back to all categories.
+            </p>
+            <a
+                href="{% url 'menu' %}"
+                class="mt-5 inline-flex rounded-md bg-saffron px-4 py-2 text-sm font-semibold text-white transition-colors hover:bg-saffron-hover"
+            >
+                Show Full Menu
+            </a>
+        </div>
+    {% endif %}
+</section>
+{% endblock maincontent %}
